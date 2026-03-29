@@ -68,11 +68,11 @@ html::-webkit-scrollbar-thumb {
     background-color: var(--color-background);
 }
 
-.hero-prisma {
+.hero-bitstream {
     background: var(--color-surface-solid);
 }
 
-.navbar-prisma {
+.navbar-bitstream {
     background: var(--color-surface-solid);
     border-bottom: none;
 }

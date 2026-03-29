@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS multismv;
-USE multismv;
+CREATE DATABASE IF NOT EXISTS bitstream;
+USE bitstream;
 
 CREATE TABLE IF NOT EXISTS videos (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -17,4 +17,10 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(200) NOT NULL,
     permission TINYINT NOT NULL DEFAULT 0,
     status TINYINT NOT NULL DEFAULT 1
+);
+
+INSERT INTO users (name, username, password, permission, status)
+SELECT 'Administrador Bitstream', 'admin', MD5('bitstream123'), 1, 1
+WHERE NOT EXISTS (
+    SELECT 1 FROM users WHERE username = 'admin'
 );

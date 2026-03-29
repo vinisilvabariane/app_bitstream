@@ -1,4 +1,4 @@
-import Mqtt from "/app_prisma/public/js/mqtt.js";
+import Mqtt from "/app_bitstream/public/js/mqtt.js";
 const mqttClient = new Mqtt();
 
 // Definindo um objeto de tópicos e ações associadas
@@ -18,7 +18,7 @@ mqttClient.on('message', (topic, message) => {
 async function updateVideo() {
     const filial = document.getElementById('filial').value;
     try {
-        const response = await fetch("/app_prisma/configs/Router.php?action=videoView", {
+        const response = await fetch("/app_bitstream/configs/Router.php?action=videoView", {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ location: filial })

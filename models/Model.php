@@ -1,6 +1,6 @@
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app_prisma/configs/Connection.php";
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app_prisma/configs/PDOExceptionHandler.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/configs/Connection.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/configs/PDOExceptionHandler.php";
 class Model
 {
     private $pdo;
@@ -92,7 +92,6 @@ class Model
         try {
             $canonicalLocation = $this->getCanonicalChannel($location);
             $aliases = $this->getChannelAliases($location);
-            $filial = $this->getCanonicalChannel($filial);
             $this->pdo->beginTransaction();
             $normalizeQuery = "UPDATE videos SET filial = ? WHERE filial IN (?, ?)";
             $normalizeStmt = $this->pdo->prepare($normalizeQuery);

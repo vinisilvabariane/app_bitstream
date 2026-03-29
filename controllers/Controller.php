@@ -1,6 +1,6 @@
 <?php
 
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app_prisma/models/Model.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/models/Model.php";
 
 class Controller
 {
@@ -53,8 +53,8 @@ class Controller
         header('Content-Type: application/json');
         try {
             $location = $this->normalizeChannel($_POST['location'] ?? 'default');
-            $directoryBaseVideo = $_SERVER['DOCUMENT_ROOT'] . "/app_prisma/public/videos/$location/";
-            $directoryBaseImage = $_SERVER['DOCUMENT_ROOT'] . "/app_prisma/public/tumb/";
+            $directoryBaseVideo = $_SERVER['DOCUMENT_ROOT'] . "/app_bitstream/public/videos/$location/";
+            $directoryBaseImage = $_SERVER['DOCUMENT_ROOT'] . "/app_bitstream/public/tumb/";
             $thumbnailLink = $this->processThumbnail($_FILES['thumbnail'] ?? null, $directoryBaseImage);
             $this->processVideo(
                 $_FILES['video'] ?? null,
@@ -83,7 +83,7 @@ class Controller
             if (!move_uploaded_file($thumbnail['tmp_name'], $uploadImagePath)) {
                 throw new Exception('Falha no envio da thumbnail.');
             }
-            return "/app_prisma/public/tumb/$newImageName";
+            return "/app_bitstream/public/tumb/$newImageName";
         }
         return null;
     }
@@ -96,7 +96,7 @@ class Controller
             if (!move_uploaded_file($video['tmp_name'], $uploadPath)) {
                 throw new Exception('Falha no envio do vídeo.');
             }
-            $videoLink = "/app_prisma/public/videos/$location/$newFileName";
+            $videoLink = "/app_bitstream/public/videos/$location/$newFileName";
             $title = $title ?: "Vídeo " . pathinfo($newFileName, PATHINFO_FILENAME);
             $usedPriorities = $this->model->getPriority($location);
             $priority = $this->getAvailablePriority($usedPriorities);

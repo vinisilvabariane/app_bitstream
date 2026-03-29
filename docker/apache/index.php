@@ -1,3 +1,3 @@
 <?php
-header('Location: /app_prisma/');
+header('Location: /app_bitstream/');
 exit;

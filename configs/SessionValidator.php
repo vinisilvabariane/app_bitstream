@@ -28,7 +28,7 @@ class SessionValidator
         header("Cache-Control: no-cache, no-store, must-revalidate");
         header("Pragma: no-cache");
         header("Expires: 0");
-        header("Location: /app_prisma/views/login/");
+        header("Location: /app_bitstream/views/login/");
         exit();
     }
 }

@@ -1,4 +1,4 @@
-import Mqtt from "/app_prisma/public/js/mqtt.js";
+import Mqtt from "/app_bitstream/public/js/mqtt.js";
 const mqttClient = new Mqtt();
 
 $(document).ready(() => {
@@ -7,7 +7,7 @@ $(document).ready(() => {
     function getVideosByPriority(filial) {
         const formData = new FormData();
         formData.set('filial', filial);
-        return fetch(`/app_prisma/configs/Router.php?action=getByPriority`, {
+        return fetch(`/app_bitstream/configs/Router.php?action=getByPriority`, {
             method: 'POST',
             body: formData
         })
@@ -30,7 +30,7 @@ $(document).ready(() => {
         container.empty();
         const numVideos = videos.length;
         const numInputs = 5 - numVideos;
-        const defaultImage = "/app_prisma/public/tumb/default.png";
+        const defaultImage = "/app_bitstream/public/tumb/default.png";
         videos.forEach(video => {
             const title = video.title || "Título não disponível";
             const thumbnail = video.linkImage && video.linkImage.trim() !== ""
@@ -104,7 +104,7 @@ $(document).ready(() => {
             if (result.isConfirmed) {
                 const formData = new FormData();
                 formData.append('id', videoId);
-                fetch('/app_prisma/configs/Router.php?action=deletePathVideo', {
+                fetch('/app_bitstream/configs/Router.php?action=deletePathVideo', {
                     method: 'POST',
                     body: formData
                 })
@@ -179,7 +179,7 @@ $(document).ready(() => {
         const startTime = Date.now();
         const formData = new FormData(this);
         formData.append("location", $("#filial").val());
-        fetch("/app_prisma/configs/Router.php?action=videoUpload", {
+        fetch("/app_bitstream/configs/Router.php?action=videoUpload", {
             method: "POST",
             body: formData,
         })
@@ -237,7 +237,7 @@ $(document).ready(() => {
         const formData = new FormData();
         formData.set('orderedVideos', JSON.stringify(orderedVideos));
         formData.set('filial', $('#filial').val());
-        fetch('/app_prisma/configs/Router.php?action=updateVideoOrder', {
+        fetch('/app_bitstream/configs/Router.php?action=updateVideoOrder', {
             method: 'POST',
             body: formData
         })

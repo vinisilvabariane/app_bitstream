@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app_prisma/configs/ErrorHandler.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/configs/ErrorHandler.php";
 class Connection
 {
     private $errorHandler;
@@ -7,7 +7,7 @@ class Connection
     private $host;
     private $user;
     private $password;
-    private $db_name = 'bitstram';
+    private $db_name = 'bitstream';
 
     public function __construct()
     {

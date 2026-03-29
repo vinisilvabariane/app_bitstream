@@ -1,10 +1,16 @@
 export default class Mqtt {
     constructor() {
-        this.url = "";
+        const config = window.BITSTREAM_CONFIG?.mqtt ?? {};
+        const protocol = config.protocol || (window.location.protocol === 'https:' ? 'wss' : 'ws');
+        const host = config.host || window.location.hostname || 'localhost';
+        const port = config.port || '9001';
+        const path = config.path || '';
+
+        this.url = `${protocol}://${host}:${port}${path}`;
         this.options = {
             clientId: 'mqttjs_' + Math.random().toString(16).substring(2, 8),
-            username: '',
-            password: ''
+            username: config.username || '',
+            password: config.password || ''
         };
         this.cliente = null;
         this.conectar();
@@ -24,6 +30,10 @@ export default class Mqtt {
             if (this.eventListeners["message"]) {
                 this.eventListeners["message"].forEach(callback => callback(topic, message));
             }
+        });
+        this.cliente.on("error", (error) => {
+            console.error("Erro na conexao MQTT:", error);
+            this.alterarStatus("Erro");
         });
     }
 

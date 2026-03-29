@@ -7,4 +7,4 @@ COPY docker/apache/index.php /var/www/html/index.php
 
 RUN a2enmod rewrite
 
-WORKDIR /var/www/html/app_prisma
+WORKDIR /var/www/html/app_bitstream

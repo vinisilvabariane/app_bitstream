@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: app_prisma_app
+    container_name: bitstream_app
     ports:
       - "8080:80"
     environment:
@@ -11,15 +11,25 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+      APP_NAME: ${APP_NAME}
+      APP_BASE_PATH: ${APP_BASE_PATH}
+      MQTT_PROTOCOL: ${MQTT_PROTOCOL}
+      MQTT_HOST: ${MQTT_HOST}
+      MQTT_PORT: ${MQTT_PORT}
+      MQTT_PATH: ${MQTT_PATH}
+      MQTT_USERNAME: ${MQTT_USERNAME}
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
     volumes:
-      - ./:/var/www/html/app_prisma
+      - ./:/var/www/html/app_bitstream
     depends_on:
       db:
         condition: service_healthy
+      mqtt:
+        condition: service_started
 
   db:
     image: mysql:8.0
-    container_name: app_prisma_db
+    container_name: bitstream_db
     command: --default-authentication-plugin=mysql_native_password
     environment:
       MYSQL_DATABASE: ${DB_NAME}
@@ -37,6 +47,15 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: bitstream_mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./docker/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
 volumes:
   mysql_data:

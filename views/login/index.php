@@ -8,27 +8,42 @@ session_destroy();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/app_prisma/public/img/play.svg">
-    <title>Prisma - Login</title>
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/app_bitstream/public/img/play.svg">
+    <title>Bitstream - Login</title>
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
-    <link rel="stylesheet" href="/app_prisma/public/css/style.css">
+    <link rel="stylesheet" href="/app_bitstream/public/css/style.css">
     <style>
+        body.login-page {
+            background:
+                radial-gradient(circle at top left, rgba(18, 230, 255, 0.22) 0%, transparent 35%),
+                radial-gradient(circle at bottom right, rgba(58, 160, 255, 0.28) 0%, transparent 40%),
+                linear-gradient(135deg, #040b14 0%, #0b1d31 45%, #123250 100%);
+            background-attachment: fixed;
+        }
+
         .login-card {
-            background: #1a1a1a !important;
+            background: rgba(10, 22, 36, 0.88) !important;
             border-radius: 20px !important;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 60px rgba(3, 10, 27, 0.45);
+            backdrop-filter: blur(10px);
+            min-height: 460px;
+            padding: 3rem 2.5rem !important;
+            display: flex;
+            justify-content: center;
         }
     </style>
 </head>
 
-<body class="bg-main text-white d-flex flex-column justify-content-center align-items-center min-vh-100">
+<body class="login-page text-white d-flex flex-column justify-content-center align-items-center min-vh-100">
     <div class="container d-flex justify-content-center">
         <div class="card text-white p-4 col-lg-4 col-md-8 col-sm-12 login-card">
             <h1 class="d-flex align-items-center justify-content-center mb-4">
-                <img src="/app_prisma/public/img/play.svg" width="40" class="mx-2">
-                <span class="fw-bold color-gradient">Prisma</span>
+                <img src="/app_bitstream/public/img/play.svg" width="40" class="mx-2">
+                <span class="fw-bold color-gradient">Bitstream</span>
             </h1>
             <form id="login">
                 <label for="username" class="form-label">Usuário</label>
@@ -75,7 +90,7 @@ session_destroy();
 
     <!-- Rodapé -->
     <div class="mt-2">
-        <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_prisma/includes/footer.php"); ?>
+        <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/includes/footer.php"); ?>
     </div>
 
     <!-- Scripts -->
@@ -83,7 +98,7 @@ session_destroy();
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
-    <script src="/app_prisma/public/js/login.js"></script>
+    <script src="/app_bitstream/public/js/login.js"></script>
 </body>
 
 </html>

@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/app_prisma/controllers/Controller.php";
+require_once $_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/controllers/Controller.php";
 
 $controller = new Controller();
 $action = isset($_GET["action"]) ? $_GET["action"] : "";

@@ -11,7 +11,7 @@ $(document).ready(async () => {
         event.preventDefault();
 
         const formData = new FormData(this);
-        fetch('/app_prisma/configs/Router.php?action=login',
+        fetch('/app_bitstream/configs/Router.php?action=login',
             {
              
                 method: 'POST',
@@ -20,7 +20,7 @@ $(document).ready(async () => {
             .then(response => response.json())
             .then(data => {
                 if (data.status === 'success') {
-                    location.href = '/app_prisma/views/home';
+                    location.href = '/app_bitstream/views/home';
                 } else {
                     Swal.fire({
                         icon: 'error',

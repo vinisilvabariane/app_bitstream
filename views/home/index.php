@@ -1,19 +1,32 @@
-<?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_prisma/configs/authenticator.php"); ?>
+<?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/configs/authenticator.php"); ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/app_prisma/public/img/play.svg">
-    <title>Prisma - Home</title>
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/app_bitstream/public/img/play.svg">
+    <title>Bitstream - Home</title>
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/app_prisma/public/css/style.css">
-    <link rel="stylesheet" href="/app_prisma/public/css/buttons.css">
+    <link rel="stylesheet" href="/app_bitstream/public/css/style.css">
+    <link rel="stylesheet" href="/app_bitstream/public/css/buttons.css">
+    <style>
+        .home-logo-reveal {
+            width: 140px;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            transform: translateY(18px) scale(0.92);
+        }
+
+        .home-logo-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
 </head>
 
 <body class="d-flex flex-column min-vh-100 bg-main text-white">
@@ -24,13 +37,13 @@
     </div>
 
     <!-- Cabeçalho e Navegação -->
-    <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_prisma/includes/navbar.php"); ?>
+    <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/includes/navbar.php"); ?>
 
     <!-- Container de título -->
-    <div class="hero-prisma d-flex flex-column justify-content-center align-items-center text-center vh-100">
+    <div class="hero-bitstream d-flex flex-column justify-content-center align-items-center text-center vh-100">
         <div class="w-100">
             <label class="display-1 fw-bold text-uppercase mb-4">
-                <span class="fw-bold color-gradient">Prisma</span>
+                <span class="fw-bold color-gradient">Bitstream</span>
             </label>
             <h3 class="mb-4">Sistema de controle de vídeos e conteúdo multimídia</h3>
             <a class="btn bg-custom-gradient btn-lg px-3 py-3" href="#start">Conheça o Sistema</a>
@@ -43,11 +56,11 @@
         <div class="container-fluid bg-white text-dark py-5 position-relative d-flex flex-column justify-content-center align-items-center">
             <div class="row justify-content-center text-center mb-3">
                 <div class="col-lg-10 mb-4">
-                    <h2 class="fw-bold mb-3 color-gradient">Seja Bem-Vindo(a) ao Prisma</h2>
+                    <h2 class="fw-bold mb-3 color-gradient">Seja Bem-Vindo(a) ao Bitstream</h2>
                     <p class="lead">Explore as funcionalidades do nosso sistema para controle de vídeos e conteúdo multimídia.</p>
                 </div>
             </div>
-            <img src="/app_prisma/public/img/multi.svg" alt="Decoração" class="mb-5 decorative-img" style="width: 250px; opacity: 0; transition: opacity 1s ease-in-out;">
+            <img src="/app_bitstream/public/img/play.svg" alt="Logo Bitstream" class="mb-5 decorative-img home-logo-reveal">
             <div class="row justify-content-center align-items-center mb-5">
                 <div class="col-md-4 col-lg-5 d-flex justify-content-center">
                     <p class="lead mb-0 text-center">
@@ -84,20 +97,20 @@
     <!-- Carrossel -->
     <div class="container-fluid d-flex flex-column align-items-center justify-content-center my-auto text-center pt-5">
         <div class="col-md-12 col-lg-9 px-0">
-            <h2 class="fw-bold mb-4 color-gradient">O Jeito Multi de Ser</h2>
+            <h2 class="fw-bold mb-4 color-gradient">Você no controle!</h2>
             <div id="carousel" class="carousel slide">
                 <div class="carousel-inner rounded-5">
                     <div class="carousel-item active">
-                        <img src="/app_prisma/public/img/valores-multi/page-1.jpg" class="d-block w-100" alt="Imagem 1" style="height: 80vh; width: 100%; object-fit: cover;">
+                        <img src="/app_bitstream/public/img/valores-multi/page-1.png" class="d-block w-100" alt="Imagem 1" style="height: 80vh; width: 100%; object-fit: cover;">
                     </div>
                     <div class="carousel-item">
-                        <img src="/app_prisma/public/img/valores-multi/page-2.jpg" class="d-block w-100" alt="Imagem 2" style="height: 80vh; width: 100%; object-fit: cover;">
+                        <img src="/app_bitstream/public/img/valores-multi/page-2.jpg" class="d-block w-100" alt="Imagem 2" style="height: 80vh; width: 100%; object-fit: cover;">
                     </div>
                     <div class="carousel-item">
-                        <img src="/app_prisma/public/img/valores-multi/page-3.jpg" class="d-block w-100" alt="Imagem 3" style="height: 80vh; width: 100%; object-fit: cover;">
+                        <img src="/app_bitstream/public/img/valores-multi/page-3.png" class="d-block w-100" alt="Imagem 3" style="height: 80vh; width: 100%; object-fit: cover;">
                     </div>
                     <div class="carousel-item">
-                        <img src="/app_prisma/public/img/valores-multi/page-4.jpg" class="d-block w-100" alt="Imagem 4" style="height: 80vh; width: 100%; object-fit: cover;">
+                        <img src="/app_bitstream/public/img/valores-multi/page-4.jpg" class="d-block w-100" alt="Imagem 4" style="height: 80vh; width: 100%; object-fit: cover;">
                     </div>
                 </div>
                 <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
@@ -179,15 +192,15 @@
     </div>
 
     <!-- Rodapé -->
-    <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_prisma/includes/footer.php"); ?>
+    <?php require_once($_SERVER["DOCUMENT_ROOT"] . "/app_bitstream/includes/footer.php"); ?>
 
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
-    <script src="/app_prisma/public/js/script.js"></script>
-    <script src="/app_prisma/public/js/email.js"></script>
+    <script src="/app_bitstream/public/js/script.js"></script>
+    <script src="/app_bitstream/public/js/email.js"></script>
     <script>
         window.onload = function() {
             setTimeout(function() {

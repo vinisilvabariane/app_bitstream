@@ -12,7 +12,9 @@ const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const imagem = document.querySelector('.decorative-img');
-            imagem.style.opacity = 1;
+            if (imagem) {
+                imagem.classList.add('is-visible');
+            }
         }
     });
 }, {
